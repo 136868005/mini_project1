@@ -1,0 +1,211 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: url("images/พื้นหลัง.jpg") no-repeat center center fixed;
+    background-size: cover;
+    animation: gradientBG 15s ease infinite;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 40px 0;
+}
+
+@keyframes gradientBG {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.glass-container {
+    position: relative;
+    width: 380px;
+    padding: 40px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 25px 45px rgba(0, 0, 0, 0.4);
+    margin: 20px 0; 
+}
+
+.glass-container h2 {
+    color: #fff;
+    font-size: 28px;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+.input-group {
+    position: relative;
+    margin-bottom: 25px;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 15px 20px;
+    background: rgba(255, 255, 255, 0.2);
+    border: none;
+    outline: none;
+    border-radius: 35px;
+    font-size: 16px;
+    color: #fff;
+}
+
+.input-group label {
+    position: absolute;
+    top: 50%;
+    left: 20px;
+    transform: translateY(-50%);
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 16px;
+    pointer-events: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus + label,
+.input-group input:valid + label {
+    top: -10px;
+    left: 15px;
+    font-size: 12px;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 10px;
+    color: #fff;
+}
+
+.remember-forgot {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 15px;
+    background: rgba(252, 99, 147, 0.788);
+    border: none;
+    border-radius: 35px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.login-btn:hover {
+    background: rgba(244, 159, 187, 0.973);
+}
+
+.register-link {
+    text-align: center;
+    margin-top: 20px;
+    color: rgba(255, 255, 255, 0.8);
+}
+
+.register-link a {
+    color: #fff;
+    font-weight: 600;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+table th, table td {
+    padding: 10px;
+    border: 1px solid rgba(255,255,255,0.2);
+    color: #fff;
+    text-align: center;
+    font-size: 14px;
+}
+
+table th {
+    background-color: rgba(255, 255, 255, 0.2);
+    font-weight: bold;
+}
+
+
+select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 15px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+}
+
+input[type="date"],
+input[type="number"] {
+    width: 100%;
+    padding: 12px;
+    border-radius: 15px;
+    border: none;
+    margin-bottom: 10px;
+    outline: none;
+    font-size: 14px;
+}
+
+ul {
+    list-style: none;
+    padding-left: 0;
+}
+
+ul li {
+    margin-top: 5px;
+    font-size: 14px;
+}
+
+a button {
+    width: auto;
+    padding: 10px 20px;
+    border-radius: 25px;
+    background-color: rgba(255,255,255,0.3);
+    border: none;
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+a button:hover {
+    background-color: rgba(255,255,255,0.5);
+}
+
+.btn-edit {
+    background: rgba(225, 223, 121, 0.501);
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: #fff;
+    text-decoration: none;
+    transition: background 0.3s ease;
+}
+.btn-edit:hover {
+    background: rgba(248, 252, 27, 0.5);
+}
+
+.btn-delete {
+    background: rgba(255, 91, 91, 0.4);
+    padding: 5px 10px;
+    border-radius: 10px;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+.btn-delete:hover {
+    background: rgba(255, 0, 0, 0.6);
+}
+
+

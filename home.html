@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Home</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <script>
+    function toggleSection() {
+      const mode = document.getElementById("mode").value;
+      document.getElementById("purchase-section").style.display = mode === "purchase" ? "block" : "none";
+      document.getElementById("report-section").style.display = mode === "report" ? "block" : "none";
+    }
+  </script>
+</head>
+<body>
+  <div class="glass-container">
+    <h2>👩🏻‍💻 ระบบบันทึกยอดการสั่งซื้อ คลินิกยาอัสนีวาตีเภสัช 💊</h2>
+    <label>เลือกโหมดการทำงาน:</label>
+    <select id="mode" onchange="toggleSection()">
+      <option value="">-- กรุณาเลือก --</option>
+      <option value="purchase">บันทึกการสั่งซื้อ</option>
+      <option value="report">ดูรายงานผล</option>
+    </select>
+
+    <div id="purchase-section" style="display:none; margin-top:20px;">
+      <form action="{{ url_for('save_order') }}" method="POST">
+        <label>บริษัท:</label>
+        <select name="company" required>
+          <option value="">-- เลือกบริษัท --</option>
+          <option value="บริษัทวังเภสัช">บริษัทวังเภสัช</option>
+          <option value="บริษัทมาลายันกรุ๊ปจำกัด">บริษัทมาลายันกรุ๊ปจำกัด</option>
+          <option value="บริษัทเพื่อนยาจำกัด">บริษัทเพื่อนยาจำกัด</option>
+          <option value="บริษัทฟามาเพล็กซ์จำกัด">บริษัทฟามาเพล็กซ์จำกัด</option>
+        </select><br><br>
+
+        <label>วันที่สั่งซื้อ (ปี ค.ศ):</label>
+        <input type="date" name="order_date" required><br><br>
+
+        <label>ยอดเงินที่จ่าย:</label>
+        <input type="number" name="paid" required><br><br>
+
+        <button class="login-btn" type="submit">บันทึก</button>
+      </form>
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          <ul style="color:green;">
+          {% for category, message in messages %}
+            <li>{{ message }}</li>
+          {% endfor %}
+          </ul>
+        {% endif %}
+      {% endwith %}
+    </div>
+
+    <div id="report-section" style="display:none; margin-top:20px;">
+      <form method="GET" action="{{ url_for('home') }}">
+        <label>เลือกเดือน:</label>
+        <input type="month" name="filter_month" value="{{ selected_month }}">
+        <button class="login-btn" type="submit">กรอง</button>
+      </form>
+
+      {% if orders %}
+      <table style="width:100%; margin-top:20px; background-color:rgba(255,255,255,0.1); color:#fff;">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>บริษัท</th>
+            <th>วันที่</th>
+            <th>ยอดเงินที่จ่าย</th>
+            <th>จัดการ</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in orders %}
+          <tr>
+            <td>{{ order[0] }}</td>
+            <td>{{ order[1] }}</td>
+            <td>{{ order[2] }}</td>
+            <td>{{ order[3] }}</td>
+            <td>
+              <a href="{{ url_for('edit_order', order_id=order[0]) }}" class="btn-edit">แก้ไข</a>
+              <form action="{{ url_for('delete_order', order_id=order[0]) }}" method="POST" style="display:inline;">
+                <button type="submit" class="btn-delete" onclick="return confirm('คุณแน่ใจหรือว่าต้องการลบข้อมูลนี้?')">ลบ</button>
+              </form>
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+
+      <div style="margin-bottom: 20px;">
+    <a href="{{ url_for('export_excel', filter_month=selected_month) }}" class="btn btn-success">
+        <button class="login-btn" type="button">📥 Export เป็น Excel</button>
+    </a>
+</div>
+      </div>
+      {% else %}
+      <p style="color:#ffffff; text-align:center; margin-top:15px;">ไม่มีข้อมูลสำหรับเดือนนี้</p>
+      {% endif %}
+    </div>
+  </div>
+</body>
+</html>
